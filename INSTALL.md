@@ -288,27 +288,18 @@ which WebKitWebDriver   # Linux only
 
 # Running the Application
 
-Initial setup:
-
-the desktop app lives in `apps/tauri/`. Install its frontend dependencies with:
-
-```bash
-cd apps/tauri
-bun install
-```
-
-This is only required the first time. After this, it is possible to run the scripts that exist in `apps/tauri/package.json`. The commands below run from `apps/tauri/`.
+Run these from the repository root.
 
 Development mode:
 
 ```bash
-bun run tauri dev
+mise run dev:desktop
 ```
 
 Build for production:
 
 ```bash
-bun run tauri build
+mise run build:desktop
 ```
 
 ## Headless CLI (`tbt`)
@@ -331,11 +322,11 @@ sudo apt install build-essential cmake pkg-config libudev-dev libdbus-1-dev libs
 Build it from the repository root:
 
 ```bash
-mise exec -- cargo build --locked --release -p toolkit-cli
+mise run build:cli
 # binary: target/release/tbt
 ```
 
-Or run it from the source tree with `mise exec -- cargo run --locked -p toolkit-cli -- <args>`.
+Or run it from the source tree with `mise run dev:cli -- <args>`.
 
 Typical use:
 

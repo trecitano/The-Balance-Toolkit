@@ -11,8 +11,8 @@ other way round.
 ## Build
 
 ```bash
-mise exec -- cargo build --locked --release -p toolkit-cli   # -> target/release/tbt
-mise exec -- cargo run --locked -p toolkit-cli -- --help     # or run from source
+mise run build:cli          # -> target/release/tbt
+mise run dev:cli -- --help  # or run from source
 ```
 
 System requirements are in [INSTALL.md](../../INSTALL.md#headless-cli-tbt).

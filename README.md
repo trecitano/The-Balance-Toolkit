@@ -62,17 +62,16 @@ For development without a board or display, follow the
 checks the core, CLI and frontend and exercises isolated mock recording/replay.
 
 1. Install the system dependencies in [`INSTALL.md`](INSTALL.md), including Bun, Rust, CMake, and the platform-specific Tauri prerequisites.
-2. Install frontend dependencies from the desktop app directory.
+2. Install the pinned toolchain.
 
 ```bash
-cd apps/tauri
-bun install
+mise install
 ```
 
-3. Run the desktop app in development mode, from `apps/tauri/`.
+3. Run the desktop app in development mode.
 
 ```bash
-bun run tauri dev
+mise run dev:desktop
 ```
 
 4. Add a Wii Balance Board under the **Devices** menu, then add it to a session under the **Session** menu.
@@ -81,7 +80,7 @@ bun run tauri dev
 Prefer a terminal? Build the headless CLI instead and record with two commands:
 
 ```bash
-cargo build --release -p toolkit-cli
+mise run build:cli
 ./target/release/tbt devices scan       # press the board's SYNC button, Ctrl-C when paired
 ./target/release/tbt session run --tcp  # record every connected board until Ctrl-C
 ```
@@ -99,22 +98,21 @@ mise run doctor
 mise run verify
 ```
 
-The commands below are also available individually. Run them through
-`mise exec --` if your shell does not activate the pinned tools.
+The commands below are also available individually.
 
 ```bash
-# desktop app (run from apps/tauri/)
-bun run lint          # frontend lint
-bun run build         # frontend build
-bun run tauri dev     # development server
-bun run tauri build   # production bundle
+# desktop app
+mise run check:frontend   # frontend lint and build
+mise run dev:desktop      # development mode
+mise run build:desktop    # release executable and platform packages
 
-# Rust workspace compile check (core, desktop shell and CLI)
-cargo check --workspace
+# Rust compile checks
+mise run check:rust       # formatting, core and CLI
+mise run check:desktop    # desktop shell and generated bindings
 
 # headless CLI
-cargo run -p toolkit-cli -- --help
-cargo build --release -p toolkit-cli
+mise run dev:cli -- --help
+mise run build:cli        # release binary at target/release/tbt
 ```
 
 Android command-line builds are run from [`apps/android/`](apps/android/):
